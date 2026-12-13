@@ -32,79 +32,98 @@
     </div>
   </div>
 
-  <!-- Ultra-Minimalist Vertical Schedule List -->
-  <ol class="events-ledger" aria-live="polite">
-    @for (gig of scheduleService.filteredGigs(); track gig.id) {
-      <li
-        #eventRow
-        class="event-row"
-        [class.is-highlighted]="scheduleService.highlightedGigId() === gig.id"
-        (mouseenter)="onRowInteraction(gig.id)"
-        (mouseleave)="onRowInteraction(null)"
-        (touchstart)="onRowInteraction(gig.id)"
+  <!-- Monthly Grouped Vertical Schedule Ledger -->
+  <div class="events-months-stack" aria-live="polite">
+    @for (group of scheduleService.groupedFilteredGigs(); track group.monthKey) {
+      <section
+        class="month-group"
+        [attr.aria-labelledby]="'month-heading-' + group.monthKey"
       >
-        <a
-          [routerLink]="['/evento', gig.id]"
-          class="event-row-inner event-row-link"
-          [attr.aria-label]="
-            'Ver detalle, mapa y cómo llegar a ' +
-            gig.venue +
-            ' en ' +
-            gig.city +
-            ' el ' +
-            gig.dateDisplay
-          "
-        >
-          <!-- [Fecha] Dominant Hierarchy -->
-          <div class="cell-date tabular-nums">
-            <span class="date-numeral">{{ gig.dayNumber }}</span>
-            <div class="date-text-group">
-              <span class="date-full">{{ gig.dateDisplay }}</span>
-              <span class="date-weekday-sub">{{ gig.weekday }}</span>
-            </div>
-          </div>
+        <header class="month-group-header">
+          <h3 [id]="'month-heading-' + group.monthKey" class="month-group-title">
+            <span class="month-name">{{ group.monthName }}</span>
+            <span class="month-year tabular-nums">{{ group.year }}</span>
+          </h3>
+          <span class="month-group-count tabular-nums">
+            {{ group.gigs.length }} {{ group.gigs.length === 1 ? 'fecha' : 'fechas' }}
+          </span>
+        </header>
 
-          <span class="cell-divider" aria-hidden="true">|</span>
+        <ol class="events-ledger">
+          @for (gig of group.gigs; track gig.id) {
+            <li
+              #eventRow
+              class="event-row"
+              [class.is-highlighted]="scheduleService.highlightedGigId() === gig.id"
+              (mouseenter)="onRowInteraction(gig.id)"
+              (mouseleave)="onRowInteraction(null)"
+              (touchstart)="onRowInteraction(gig.id)"
+            >
+              <a
+                [routerLink]="['/evento', gig.id]"
+                class="event-row-inner event-row-link"
+                [attr.aria-label]="
+                  'Ver detalle, mapa y cómo llegar a ' +
+                  gig.venue +
+                  ' en ' +
+                  gig.city +
+                  ' el ' +
+                  gig.dateDisplay
+                "
+              >
+                <!-- [Fecha] Dominant Hierarchy -->
+                <div class="cell-date tabular-nums">
+                  <span class="date-numeral">{{ gig.dayNumber }}</span>
+                  <div class="date-text-group">
+                    <span class="date-full">{{ gig.dateDisplay }}</span>
+                    <span class="date-weekday-sub">{{ gig.weekday }}</span>
+                  </div>
+                </div>
 
-          <!-- [Hora] (si aplica) -->
-          <div class="cell-time tabular-nums">
-            @if (gig.time) {
-              <span class="time-text">{{ gig.time }}</span>
-            } @else if (gig.note) {
-              <span class="time-text time-text--muted">{{ gig.note }}</span>
-            } @else {
-              <span class="time-text time-text--muted">Directo Eléctrico</span>
-            }
-          </div>
+                <span class="cell-divider" aria-hidden="true">|</span>
 
-          <span class="cell-divider" aria-hidden="true">|</span>
+                <!-- [Hora] (si aplica) -->
+                <div class="cell-time tabular-nums">
+                  @if (gig.time) {
+                    <span class="time-text">{{ gig.time }}</span>
+                  } @else if (gig.note) {
+                    <span class="time-text time-text--muted">{{ gig.note }}</span>
+                  } @else {
+                    <span class="time-text time-text--muted">Directo Eléctrico</span>
+                  }
+                </div>
 
-          <!-- [Nombre del Bar/Lugar] -->
-          <div class="cell-venue">
-            <span class="venue-name">{{ gig.venue }}</span>
-          </div>
+                <span class="cell-divider" aria-hidden="true">|</span>
 
-          <span class="cell-divider" aria-hidden="true">|</span>
+                <!-- [Nombre del Bar/Lugar] -->
+                <div class="cell-venue">
+                  <span class="venue-name">{{ gig.venue }}</span>
+                </div>
 
-          <!-- [Ciudad] + Detail Arrow -->
-          <div class="cell-city">
-            <span class="city-name">{{ gig.city }}</span>
-            <span class="row-detail-cue" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
-                <path
-                  d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15"
-                  stroke="currentColor"
-                  stroke-width="1.65"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-          </div>
-        </a>
-      </li>
+                <span class="cell-divider" aria-hidden="true">|</span>
+
+                <!-- [Ciudad] + Detail Arrow -->
+                <div class="cell-city">
+                  <span class="city-name">{{ gig.city }}</span>
+                  <span class="row-detail-cue" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </li>
+          }
+        </ol>
+      </section>
     } @empty {
-      <li class="events-empty">No hay fechas programadas para este filtro.</li>
+      <p class="events-empty">No hay fechas programadas para este filtro.</p>
     }
-  </ol>
+  </div>
 </section>

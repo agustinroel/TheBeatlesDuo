@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="Emporio Gourmet La Manga del Mar Menor">
+  <rect x="14" y="14" width="392" height="172" rx="4" stroke="#d6d2c9" stroke-opacity="0.32" stroke-width="1.2" />
+  <rect x="22" y="22" width="376" height="156" rx="2" stroke="#d6d2c9" stroke-opacity="0.14" stroke-width="0.9" />
+  <line x1="110" y1="54" x2="310" y2="54" stroke="#d6d2c9" stroke-opacity="0.35" stroke-width="0.9" />
+  <circle cx="210" cy="54" r="3" fill="#f6f4f0" fill-opacity="0.75" />
+  <text x="210" y="102" text-anchor="middle" fill="#f6f4f0" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="7">EMPORIO</text>
+  <text x="210" y="131" text-anchor="middle" fill="#d6d2c9" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic" letter-spacing="4">Gourmet</text>
+  <line x1="120" y1="146" x2="300" y2="146" stroke="#d6d2c9" stroke-opacity="0.25" stroke-width="0.9" />
+  <text x="210" y="164" text-anchor="middle" fill="#9a958d" font-family="'Montserrat', Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.5">LA MANGA DEL MAR MENOR</text>
+</svg>

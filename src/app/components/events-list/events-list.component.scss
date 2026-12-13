@@ -111,9 +111,68 @@
   }
 }
 
+/* Monthly Grouped Editorial Schedule */
+.events-months-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.75rem, 6vh, 4.25rem);
+}
+
+.month-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.month-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem clamp(0.65rem, 2vw, 1.15rem) 0.85rem;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.month-group-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.6vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink-ivory);
+}
+
+.month-year {
+  font-family: var(--font-script-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-parchment);
+}
+
+.month-group-count {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-silver);
+  white-space: nowrap;
+}
+
 /* Ultra-Minimalist Vertical Schedule List */
 .events-ledger {
   list-style: none;
+}
+
+.events-empty {
+  padding: 2rem 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.9vw, 1rem);
+  color: var(--ink-silver);
 }
 
 .event-row {

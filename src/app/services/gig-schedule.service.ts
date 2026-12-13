@@ -1,5 +1,11 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { GigEvent, VenueFilter, VenueKey, VenueLocation } from '../models/gig-event.model';
+import {
+  GigEvent,
+  GigMonthGroup,
+  VenueFilter,
+  VenueKey,
+  VenueLocation,
+} from '../models/gig-event.model';
 
 function buildDirectionsUrl(destinationQuery: string): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destinationQuery)}&travelmode=driving`;
@@ -87,6 +93,32 @@ const VENUES_CATALOG: readonly VenueLocation[] = [
       'Rock bar, parrilla y escenario habitual de tributos y directos en la urbanización La Marina de San Fulgencio.',
   },
   {
+    key: 'Emporio Gourmet',
+    id: 'emporio-gourmet',
+    name: 'Emporio Gourmet',
+    shortName: 'Emporio Gourmet',
+    city: 'La Manga del Mar Menor',
+    areaLabel: 'La Manga del Mar Menor · Murcia',
+    address: 'Plaza Calnegre · Galerías El Flamenco (Km 4)',
+    postalAndProvince: '30380 La Manga del Mar Menor, Murcia',
+    latitude: 37.6685755,
+    longitude: -0.7311942,
+    mapQuery: 'Pub Restaurante Emporio Gourmet y Copas, Plaza Calnegre, 30380 La Manga, Murcia',
+    directionsUrl: buildDirectionsUrl(
+      'Pub Restaurante Emporio Gourmet y Copas, Plaza Calnegre, 30380 La Manga, Murcia'
+    ),
+    mapsPlaceUrl: buildPlaceSearchUrl(
+      'Pub Restaurante Emporio Gourmet y Copas, Plaza Calnegre, 30380 La Manga, Murcia'
+    ),
+    imageSrc: '/images/emporio-gourmet.svg',
+    imageAlt: 'Emblema de Emporio Gourmet en La Manga del Mar Menor, Murcia',
+    imageWidth: 420,
+    imageHeight: 200,
+    gigsLabel: '30 de enero · 2027',
+    description:
+      'Restaurante gourmet y pub de copas en Plaza Calnegre (Km 4 de La Manga), punto de encuentro para cenas y música en directo junto al Mar Menor.',
+  },
+  {
     key: 'The Robins',
     id: 'the-robins',
     name: "The Robin's Irish Pub",
@@ -165,6 +197,18 @@ const INITIAL_2027_GIGS: readonly GigEvent[] = [
     time: null,
     venue: "Paddy's Point",
     city: 'Torrevieja',
+  },
+  {
+    id: '2027-01-30-emporio-gourmet',
+    isoDate: '2027-01-30',
+    dayNumber: '30',
+    monthShort: 'ENE',
+    monthFull: 'Enero 2027',
+    weekday: 'Sábado',
+    dateDisplay: '30 de enero de 2027',
+    time: null,
+    venue: 'Emporio Gourmet',
+    city: 'La Manga (Murcia)',
   },
   {
     id: '2027-01-31-chester-rock',
@@ -617,6 +661,7 @@ export class GigScheduleService {
     { value: "Paddy's Point", label: "Paddy's Point", city: 'Torrevieja' },
     { value: 'Saxo', label: 'Saxo', city: 'Moraira' },
     { value: 'Chester Rock', label: 'Chester Rock', city: 'San Fulgencio' },
+    { value: 'Emporio Gourmet', label: 'Emporio Gourmet', city: 'La Manga' },
     { value: 'The Robins', label: 'The Robins', city: 'Alicante' },
     { value: 'Puerta Falsa', label: 'Puerta Falsa', city: 'Murcia' },
   ];
@@ -628,6 +673,28 @@ export class GigScheduleService {
       return list;
     }
     return list.filter((gig) => gig.venue === filter);
+  });
+
+  readonly groupedFilteredGigs = computed<readonly GigMonthGroup[]>(() => {
+    const groups = new Map<string, { monthName: string; year: string; gigs: GigEvent[] }>();
+
+    for (const gig of this.filteredGigs()) {
+      const monthKey = gig.isoDate.slice(0, 7);
+      let entry = groups.get(monthKey);
+      if (!entry) {
+        const [monthName = gig.monthFull, year = '2027'] = gig.monthFull.split(' ');
+        entry = { monthName, year, gigs: [] };
+        groups.set(monthKey, entry);
+      }
+      entry.gigs.push(gig);
+    }
+
+    return Array.from(groups.entries()).map(([monthKey, value]) => ({
+      monthKey,
+      monthName: value.monthName,
+      year: value.year,
+      gigs: value.gigs,
+    }));
   });
 
   readonly totalFilteredCount = computed(() => this.filteredGigs().length);

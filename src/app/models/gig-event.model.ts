@@ -2,6 +2,7 @@ export type VenueKey =
   | "Paddy's Point"
   | 'Saxo'
   | 'Chester Rock'
+  | 'Emporio Gourmet'
   | 'The Robins'
   | 'Puerta Falsa';
 
@@ -19,6 +20,13 @@ export interface GigEvent {
   readonly venue: VenueKey;
   readonly city: string;
   readonly note?: string;
+}
+
+export interface GigMonthGroup {
+  readonly monthKey: string;
+  readonly monthName: string;
+  readonly year: string;
+  readonly gigs: readonly GigEvent[];
 }
 
 export interface VenueLocation {
