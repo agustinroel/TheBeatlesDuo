@@ -50,9 +50,13 @@
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-ash);
+  color: var(--ink-silver);
+
+  @media (min-width: 720px) {
+    text-align: right;
+  }
 }
 
 /* Monochrome Filter Tabs (Zero Amber Here — Amber Reserved Exclusively for Dates Hover & CTA) */
@@ -118,8 +122,9 @@
     border-color 0.4s var(--ease-out-expo),
     background-color 0.4s var(--ease-out-expo);
 
-  /* Exclusive Amber Hover / Touch State on Dates */
+  /* Exclusive Amber Hover / Touch / Focus State on Dates */
   &:hover,
+  &:focus-within,
   &.is-highlighted {
     background-color: var(--bg-row-hover);
     border-bottom-color: var(--rule-amber);
@@ -137,9 +142,25 @@
       color: var(--ink-ivory);
     }
 
-    .city-name {
+    .city-name,
+    .row-detail-cue {
       color: var(--accent-amber);
     }
+
+    .row-detail-cue {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+  }
+}
+
+.event-row-link {
+  width: 100%;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 1.5px solid var(--accent-amber);
+    outline-offset: -2px;
   }
 }
 
@@ -153,10 +174,10 @@
   transition: transform 0.42s var(--ease-out-expo);
 
   @media (min-width: 780px) {
-    grid-template-columns: 2.2fr auto 1.15fr auto 1.25fr auto 0.9fr;
+    grid-template-columns: 2.15fr auto 1.1fr auto 1.15fr auto 1.1fr;
     align-items: center;
     row-gap: 0;
-    column-gap: 1.15rem;
+    column-gap: 1.1rem;
   }
 }
 
@@ -258,10 +279,13 @@
   transition: color 0.35s var(--ease-out-expo);
 }
 
-/* [Ciudad] */
+/* [Ciudad] + Detail Arrow */
 .cell-city {
   grid-column: 2 / 3;
   justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 
   @media (min-width: 780px) {
     grid-column: auto;
@@ -275,5 +299,18 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-ash);
+  white-space: nowrap;
   transition: color 0.35s var(--ease-out-expo);
+}
+
+.row-detail-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-ash);
+  opacity: 0.65;
+  transition:
+    color 0.35s var(--ease-out-expo),
+    opacity 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo);
 }

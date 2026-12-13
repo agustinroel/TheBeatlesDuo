@@ -9,6 +9,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import gsap from 'gsap';
+import { GigScheduleService } from '../../services/gig-schedule.service';
 
 @Component({
   selector: 'app-hero-section',
@@ -19,6 +20,7 @@ import gsap from 'gsap';
 })
 export class HeroSectionComponent {
   private readonly destroyRef = inject(DestroyRef);
+  readonly scheduleService = inject(GigScheduleService);
 
   readonly heroRoot = viewChild.required<ElementRef<HTMLElement>>('heroRoot');
   readonly titleChars = viewChildren<ElementRef<HTMLElement>>('titleChar');

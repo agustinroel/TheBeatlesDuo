@@ -116,7 +116,7 @@
             <button
               type="button"
               class="venue-slide-trigger"
-              (click)="selectVenueDates(venue.filterValue)"
+              (click)="selectVenueDates(venue.key)"
               [attr.aria-label]="'Ver fechas en ' + venue.name + ' (' + venue.city + ')'"
             >
               <div class="venue-logo-stage">
@@ -138,6 +138,16 @@
                       class="venue-logo-img venue-logo-img--saxo-moraira"
                       width="600"
                       height="259"
+                      loading="lazy"
+                    />
+                  }
+                  @case ('chester-rock') {
+                    <img
+                      src="/images/chester.jpg"
+                      [alt]="venue.imageAlt"
+                      class="venue-logo-img venue-logo-img--chester-rock"
+                      width="768"
+                      height="768"
                       loading="lazy"
                     />
                   }
@@ -167,7 +177,7 @@
               <div class="venue-slide-footer">
                 <div class="venue-meta-primary">
                   <span class="venue-slide-name">{{ venue.name }}</span>
-                  <span class="venue-slide-city">{{ venue.city }}</span>
+                  <span class="venue-slide-city">{{ venue.areaLabel }}</span>
                 </div>
                 <span class="venue-slide-gigs tabular-nums">{{ venue.gigsLabel }} →</span>
               </div>
@@ -228,7 +238,7 @@
         <span>Instagram · &#64;thebeatles_duo</span>
       </a>
 
-      <span class="colophon-locations">TORREVIEJA · MORAIRA · ALICANTE · MURCIA</span>
+      <span class="colophon-locations">TORREVIEJA · MORAIRA · SAN FULGENCIO · ALICANTE · MURCIA</span>
     </div>
   </div>
 </footer>

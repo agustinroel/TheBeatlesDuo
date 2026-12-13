@@ -10,7 +10,7 @@
         Próximos <span class="heading-italic">Eventos</span>
       </h2>
       <p class="events-summary tabular-nums">
-        {{ scheduleService.totalFilteredCount() }} actuaciones en directo · 2027
+        {{ scheduleService.totalFilteredCount() }} actuaciones · 2027 · Pulsa una fecha para ver mapa
       </p>
     </div>
 
@@ -43,7 +43,18 @@
         (mouseleave)="onRowInteraction(null)"
         (touchstart)="onRowInteraction(gig.id)"
       >
-        <div class="event-row-inner">
+        <a
+          [routerLink]="['/evento', gig.id]"
+          class="event-row-inner event-row-link"
+          [attr.aria-label]="
+            'Ver detalle, mapa y cómo llegar a ' +
+            gig.venue +
+            ' en ' +
+            gig.city +
+            ' el ' +
+            gig.dateDisplay
+          "
+        >
           <!-- [Fecha] Dominant Hierarchy -->
           <div class="cell-date tabular-nums">
             <span class="date-numeral">{{ gig.dayNumber }}</span>
@@ -75,11 +86,22 @@
 
           <span class="cell-divider" aria-hidden="true">|</span>
 
-          <!-- [Ciudad] -->
+          <!-- [Ciudad] + Detail Arrow -->
           <div class="cell-city">
             <span class="city-name">{{ gig.city }}</span>
+            <span class="row-detail-cue" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
           </div>
-        </div>
+        </a>
       </li>
     } @empty {
       <li class="events-empty">No hay fechas programadas para este filtro.</li>

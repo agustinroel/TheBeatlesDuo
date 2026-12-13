@@ -325,7 +325,8 @@
   display: block;
   transition: transform 0.45s var(--ease-out-expo);
 
-  &--paddys-point {
+  &--paddys-point,
+  &--chester-rock {
     max-height: 126px;
     border-radius: 50%;
     mix-blend-mode: lighten;

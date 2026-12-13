@@ -11,20 +11,10 @@ import {
 } from '@angular/core';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { VenueFilter } from '../../models/gig-event.model';
+import { VenueFilter, VenueLocation } from '../../models/gig-event.model';
 import { GigScheduleService } from '../../services/gig-schedule.service';
 
 gsap.registerPlugin(ScrollTrigger);
-
-export interface VenueShowcaseSlide {
-  readonly id: string;
-  readonly name: string;
-  readonly city: string;
-  readonly gigsLabel: string;
-  readonly imageSrc: string;
-  readonly imageAlt: string;
-  readonly filterValue: VenueFilter;
-}
 
 @Component({
   selector: 'app-booking-cta',
@@ -48,44 +38,7 @@ export class BookingCtaComponent {
   readonly instagramUrl = 'https://www.instagram.com/thebeatles_duo/';
   readonly isMagnetActive = signal(false);
 
-  readonly venues: readonly VenueShowcaseSlide[] = [
-    {
-      id: 'paddys-point',
-      name: "Paddy's Point",
-      city: 'Torrevieja · La Zenia',
-      gigsLabel: '11 fechas en 2027',
-      imageSrc: '/images/paddys.png',
-      imageAlt: "Logo oficial de Paddy's Point Irish Pub en La Zenia, Torrevieja",
-      filterValue: "Paddy's Point",
-    },
-    {
-      id: 'saxo-moraira',
-      name: 'Saxo Disco Garden',
-      city: 'Moraira',
-      gigsLabel: '12 fechas en 2027',
-      imageSrc: '/images/saxo.png',
-      imageAlt: 'Logo oficial de Saxo Moraira',
-      filterValue: 'Saxo',
-    },
-    {
-      id: 'the-robins',
-      name: "The Robin's Irish Pub",
-      city: 'Alicante',
-      gigsLabel: 'Directos de temporada',
-      imageSrc: '/images/robins.png',
-      imageAlt: "Logo oficial de The Robin's Irish Pub en Alicante",
-      filterValue: 'The Robins',
-    },
-    {
-      id: 'puerta-falsa',
-      name: 'La Puerta Falsa',
-      city: 'Murcia',
-      gigsLabel: 'Sala de conciertos',
-      imageSrc: '/images/puertafalsa.png',
-      imageAlt: 'Logo oficial de La Puerta Falsa en Murcia',
-      filterValue: 'Puerta Falsa',
-    },
-  ];
+  readonly venues: readonly VenueLocation[] = this.scheduleService.venuesCatalog;
 
   readonly activeSlideIndex = signal(0);
   readonly isCarouselPaused = signal(false);

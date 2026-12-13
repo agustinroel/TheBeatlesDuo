@@ -1,3 +1,12 @@
+export type VenueKey =
+  | "Paddy's Point"
+  | 'Saxo'
+  | 'Chester Rock'
+  | 'The Robins'
+  | 'Puerta Falsa';
+
+export type VenueFilter = 'ALL' | VenueKey;
+
 export interface GigEvent {
   readonly id: string;
   readonly isoDate: string;
@@ -7,14 +16,29 @@ export interface GigEvent {
   readonly weekday: string;
   readonly dateDisplay: string;
   readonly time: string | null;
-  readonly venue: string;
+  readonly venue: VenueKey;
   readonly city: string;
   readonly note?: string;
 }
 
-export type VenueFilter =
-  | 'ALL'
-  | "Paddy's Point"
-  | 'Saxo'
-  | 'The Robins'
-  | 'Puerta Falsa';
+export interface VenueLocation {
+  readonly key: VenueKey;
+  readonly id: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly city: string;
+  readonly areaLabel: string;
+  readonly address: string;
+  readonly postalAndProvince: string;
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly mapQuery: string;
+  readonly directionsUrl: string;
+  readonly mapsPlaceUrl: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
+  readonly imageWidth: number;
+  readonly imageHeight: number;
+  readonly gigsLabel: string;
+  readonly description: string;
+}

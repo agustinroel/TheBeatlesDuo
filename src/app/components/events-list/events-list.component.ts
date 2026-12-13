@@ -8,6 +8,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { VenueFilter } from '../../models/gig-event.model';
@@ -18,6 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-events-list',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './events-list.component.html',
   styleUrl: './events-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
