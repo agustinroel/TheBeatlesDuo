@@ -110,7 +110,7 @@ const VENUES_CATALOG: readonly VenueLocation[] = [
     imageHeight: 349,
     gigsLabel: '2 fechas en 2027',
     description:
-      'Auténtico pub irlandés a los pies del castillo de Santa Bárbara en Alicante, dedicado a las sesiones acústicas y jam sessions.',
+      'Auténtico pub irlandés a los pies del castillo de Santa Bárbara en Alicante, dedicado a la música en directo y jam sessions.',
   },
   {
     key: 'Puerta Falsa',

@@ -327,7 +327,8 @@
   font-weight: 300;
   line-height: 1.75;
   color: var(--ink-silver);
-  max-width: 48ch;
+  max-width: 54ch;
+  text-wrap: balance;
 
   strong {
     color: var(--ink-ivory);

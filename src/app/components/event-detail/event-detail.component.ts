@@ -91,7 +91,7 @@ export class EventDetailComponent {
     });
 
     this.destroyRef.onDestroy(() => {
-      this.titleService.setTitle('The Beatles Duo — Live Acoustic Tribute | Tour 2027');
+      this.titleService.setTitle('The Beatles Duo — Live Electric Tribute | Tour 2027');
       if (this.copyResetTimer !== null) {
         clearTimeout(this.copyResetTimer);
       }
